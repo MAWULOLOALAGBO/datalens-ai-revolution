@@ -1,0 +1,60 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* Thème sombre (par défaut) */
+  :root {
+    --bg-gradient-from: #111827;
+    --bg-gradient-to: #581c87;
+    --card-bg: rgba(255, 255, 255, 0.05);
+    --text-primary: #ffffff;
+    --text-secondary: #9ca3af;
+    --border-color: rgba(255, 255, 255, 0.1);
+  }
+
+  /* Thème clair */
+  :root.light {
+    --bg-gradient-from: #f3f4f6;
+    --bg-gradient-to: #e9d5ff;
+    --card-bg: rgba(0, 0, 0, 0.03);
+    --text-primary: #1f2937;
+    --text-secondary: #4b5563;
+    --border-color: rgba(0, 0, 0, 0.1);
+  }
+
+  body {
+    background: linear-gradient(
+      to bottom right,
+      var(--bg-gradient-from),
+      var(--bg-gradient-to)
+    );
+    color: var(--text-primary);
+    min-height: 100vh;
+    transition: all 0.3s ease;
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-color);
+    border-radius: 1rem;
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.3);
+  }
+
+  .text-primary {
+    color: var(--text-primary);
+  }
+
+  .text-secondary {
+    color: var(--text-secondary);
+  }
+}
